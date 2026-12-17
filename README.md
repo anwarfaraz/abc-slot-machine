@@ -1,5 +1,7 @@
 # ABC Safety Culture Slot Machine
 
+**Live:** https://anwarfaraz.github.io/abc-slot-machine/
+
 A Las Vegas–style slot machine for safety-culture workshops. The three reels show the **ABC model**:
 **A**ntecedent → **B**ehaviour → **C**onsequence. Each spin creates a scenario to discuss.
 
@@ -43,6 +45,21 @@ That gives **6 × 2 × 3 = 36 combinations**. They're numbered as in the worksho
 - In **Menu → Edit ABC lists** you can edit labels, descriptions and workplace situations. You can also add or remove items and set each item's flag (supports safe behaviour, desired behaviour, or reinforces the behaviour).
 - **All combinations** lists every combination. Its **Spin to** button lands the machine on a chosen scenario, which is useful for facilitating.
 - Changes are saved in the browser (`localStorage`). **Reset to defaults** restores the original content and jackpots.
+
+## Updating the website
+
+The site is published with GitHub Pages from the `main` branch of
+[anwarfaraz/abc-slot-machine](https://github.com/anwarfaraz/abc-slot-machine).
+To publish changes, commit and push. The site updates within about a minute:
+
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+To make a configuration the default for everyone, export it from the menu, then replace the defaults in
+`js/data.js` with it (or ask for help), and push.
 
 ## Sharing with colleagues (SharePoint / Teams)
 
