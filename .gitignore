@@ -1,0 +1,4 @@
+# Not published
+*.docx
+~$*
+dist/

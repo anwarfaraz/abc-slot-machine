@@ -1,0 +1,309 @@
+/* Base: theme variables, page background, header, mute button, utilities. */
+:root {
+  --orange: #F58220;
+  --orange-light: #FFB36B;
+  --orange-dark: #D9640B;
+  --navy: #002B49;
+  --navy-mid: #0B3A5E;
+  --navy-deep: #001C31;
+  --ink: #0B2545;
+  --gold: #E8A317;
+  --blue: #2C7BB6;
+  --red: #D64545;
+  --chrome-v: linear-gradient(180deg, #ffffff 0%, #d5dae0 14%, #f6f7f9 32%, #a7afb8 55%, #e9ecef 74%, #b9c0c8 100%);
+  --chrome-h: linear-gradient(90deg, #7f8892 0%, #eef1f4 12%, #c2c8cf 30%, #ffffff 52%, #b3bbc3 76%, #e6e9ec 90%, #7a838d 100%);
+  --font: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #e9eef4 0%, #d5dde6 60%, #c3cdd8 100%);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Corner tools: mute toggle + burger menu */
+.corner-tools {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mute-btn,
+.menu-btn {
+  height: 44px;
+  border: 1px solid #cfd7e0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 30, 60, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.mute-btn:hover,
+.menu-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 30, 60, 0.2);
+}
+
+.mute-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 11px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mute-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mute-btn[aria-pressed="true"] {
+  color: var(--orange-dark);
+  border-color: var(--orange);
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-btn {
+  width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.menu-btn span {
+  display: block;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-btn[aria-expanded="true"] {
+  border-color: var(--orange);
+}
+
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.menu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 250px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(0, 30, 60, 0.25);
+  animation: menu-in 0.16s ease-out;
+}
+
+.menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-list button svg {
+  width: 20px;
+  height: 20px;
+  color: var(--orange);
+}
+
+.menu-list button:hover,
+.menu-list button:focus-visible {
+  background: #fff3e8;
+  outline: none;
+}
+
+.menu-sep {
+  margin: 6px 8px;
+  border: 0;
+  border-top: 1px solid #e2e7ed;
+}
+
+/* Short status messages (e.g. after import/export) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 20px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 30, 60, 0.3);
+  animation: menu-in 0.2s ease-out;
+}
+
+.toast.is-error {
+  background: var(--red);
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+  .mute-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .mute-label {
+    display: none;
+  }
+}
+
+/* Decorative background confetti */
+.bg-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-piece {
+  position: absolute;
+  width: calc(12px * var(--size));
+  height: calc(6px * var(--size));
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--rot));
+  animation: drift 7s ease-in-out infinite;
+  animation-delay: calc(var(--delay) * -1);
+}
+
+.bg-piece--curl {
+  width: calc(20px * var(--size));
+  height: calc(12px * var(--size));
+  background: none;
+  box-shadow: none;
+  border: 3px solid currentColor;
+  border-color: currentColor transparent transparent transparent;
+  border-radius: 50%;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--rot) + 25deg)); }
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  padding: 64px 16px 48px;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    padding: 72px 8px 40px;
+  }
+}
+
+/* Keep the lever knob clear of the corner buttons on phones. */
+@media (max-width: 460px) {
+  .stage {
+    padding-top: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

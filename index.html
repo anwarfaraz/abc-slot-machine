@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC Safety Culture Slot Machine</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/machine.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+  <div class="bg-confetti" id="bgConfetti" aria-hidden="true"></div>
+
+  <div class="corner-tools">
+    <button type="button" class="mute-btn" id="muteBtn" aria-pressed="false">
+      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="mute-label">Sound on</span>
+    </button>
+
+    <div class="menu">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuList">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list" id="menuList" role="menu" hidden>
+        <button type="button" role="menuitem" data-open="A">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.4L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+          Edit ABC lists
+        </button>
+        <button type="button" role="menuitem" data-open="jackpots">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>
+          Jackpot combinations
+        </button>
+        <button type="button" role="menuitem" data-open="combos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+          All combinations
+        </button>
+        <hr class="menu-sep">
+        <button type="button" role="menuitem" data-menu-action="export">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>
+          Export settings
+        </button>
+        <button type="button" role="menuitem" data-menu-action="import">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 17h-2V6.8L7.4 10.4 6 9l6-6 6 6-1.4 1.4L13 6.8zM4 19h16v2H4z"/></svg>
+          Import settings
+        </button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <main class="stage">
+    <div class="machine-wrap">
+      <div class="machine" id="machine">
+        <div class="machine-top">
+          <div class="marquee">
+            <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+            <h2 class="marquee-title"><span class="abc">ABC</span> SAFETY CULTURE</h2>
+          </div>
+        </div>
+
+        <div class="machine-body">
+          <div class="side-lights left" aria-hidden="true"></div>
+          <div class="side-lights right" aria-hidden="true"></div>
+          <div class="body-panel">
+            <div class="reel-headers">
+              <span class="reel-header">A &middot; Antecedent</span>
+              <span class="reel-header">B &middot; Behaviour</span>
+              <span class="reel-header">C &middot; Consequence</span>
+            </div>
+
+            <div class="reel-bay">
+              <div class="reel-frame"><div class="reel-window" data-wheel="A"><div class="reel-drum"></div></div></div>
+              <div class="reel-frame"><div class="reel-window" data-wheel="B"><div class="reel-drum"></div></div></div>
+              <div class="reel-frame"><div class="reel-window" data-wheel="C"><div class="reel-drum"></div></div></div>
+              <div class="reel-glass" aria-hidden="true"></div>
+              <div class="payline" aria-hidden="true">
+                <span class="payline-arrow left"></span>
+                <span class="payline-arrow right"></span>
+              </div>
+            </div>
+
+            <div class="led-panel">
+              <div class="led-counter"><span class="led-label">Spins</span><span class="led-digits" id="spinCount">000</span></div>
+              <div class="win-banner kind-idle" id="winBanner" role="button" tabindex="-1" title="Show scenario details">
+                <span class="win-banner-text">Pull the lever to spin</span>
+              </div>
+              <div class="led-counter"><span class="led-label">Jackpots</span><span class="led-digits" id="jackpotCount">000</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-base" aria-hidden="true">
+          <span class="coin-tray"></span>
+          <span class="foot"></span><span class="foot"></span>
+        </div>
+
+        <div class="lever" id="lever" role="button" tabindex="0" aria-label="Pull the lever to spin">
+          <span class="lever-bracket"></span>
+          <span class="lever-rod"></span>
+          <span class="lever-mount"><span class="lever-hub"></span></span>
+          <span class="lever-knob"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="result-card" id="resultCard" hidden aria-labelledby="resultBadge">
+      <header class="result-top">
+        <span class="outcome-badge" id="resultBadge"></span>
+        <span class="combo-no" id="resultNumber"></span>
+      </header>
+      <p class="result-headline" id="resultHeadline"></p>
+
+      <div class="chain">
+        <article class="chain-card" data-wheel="A"><span class="chain-tag"></span><h3 class="chain-label"></h3><p class="chain-desc"></p></article>
+        <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+        <article class="chain-card" data-wheel="B"><span class="chain-tag"></span><h3 class="chain-label"></h3><p class="chain-desc"></p></article>
+        <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+        <article class="chain-card" data-wheel="C"><span class="chain-tag"></span><h3 class="chain-label"></h3><p class="chain-desc"></p></article>
+      </div>
+
+      <div class="result-grid">
+        <div class="story-box">
+          <h4>The scenario</h4>
+          <ol class="story">
+            <li><span class="story-key">A</span><p id="storyA"></p></li>
+            <li><span class="story-key">B</span><p id="storyB"></p></li>
+            <li><span class="story-key">C</span><p id="storyC"></p></li>
+          </ol>
+        </div>
+        <div class="insight" id="insight">
+          <h4>Will it happen again?</h4>
+          <div class="insight-body"><span class="insight-icon" id="insightIcon" aria-hidden="true"></span><p id="insightText"></p></div>
+        </div>
+      </div>
+
+      <ul class="result-notes" id="resultNotes"></ul>
+
+      <div class="discussion">
+        <h4>Discussion questions</h4>
+        <ul id="discussionList"></ul>
+      </div>
+
+      <button type="button" class="btn-walk" id="walkBtn" aria-expanded="false" aria-controls="walkPanel">
+        &#128099; How would you explore this during a Safety Walk?
+      </button>
+      <div class="walk-panel" id="walkPanel" hidden>
+        <div>
+          <h4>Meaningful Safety Conversation questions</h4>
+          <ol id="walkList"></ol>
+        </div>
+        <div>
+          <h4>Leader reflection</h4>
+          <ul id="reflectionList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-dialog">
+      <header class="modal-head">
+        <h2 id="adminTitle">Edit ABC lists</h2>
+        <button type="button" class="icon-btn" data-action="cancel" aria-label="Close">&#10005;</button>
+      </header>
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="A">A &middot; Antecedents</button>
+        <button type="button" role="tab" data-tab="B">B &middot; Behaviours</button>
+        <button type="button" role="tab" data-tab="C">C &middot; Consequences</button>
+        <button type="button" role="tab" data-tab="jackpots">&#9733; Jackpot combinations</button>
+        <button type="button" role="tab" data-tab="combos">All combinations</button>
+      </nav>
+      <div class="modal-body"></div>
+      <footer class="modal-foot">
+        <button type="button" class="btn-ghost" data-action="reset">Reset to defaults</button>
+        <span class="modal-error" role="alert"></span>
+        <button type="button" class="btn-ghost" data-action="cancel">Cancel</button>
+        <button type="button" class="btn-primary" data-action="save">Save</button>
+      </footer>
+    </div>
+  </div>
+
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/scenario.js"></script>
+  <script src="js/reels.js"></script>
+  <script src="js/lever.js"></script>
+  <script src="js/lights.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
